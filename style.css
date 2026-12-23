@@ -1,0 +1,249 @@
+:root {
+  --navy: #3a2f28;
+  --orange: #e8833a;
+  --ink: #3a3a3a;
+  --bg: #f6ecdf;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* 首屏 */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('image/1.jpg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 0 24px;
+}
+
+.hero-mask {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(58, 47, 40, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero-hello {
+  font-size: 18px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.hero-name {
+  font-size: 52px;
+  letter-spacing: 6px;
+  margin-bottom: 16px;
+}
+
+.hero-slogan {
+  font-size: 17px;
+  margin-bottom: 32px;
+  opacity: 0.95;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-size: 15px;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-primary {
+  background-color: var(--orange);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #d5732c;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.btn-ghost:hover {
+  background-color: #fff;
+  color: var(--navy);
+}
+
+/* 区块通用 */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.section-title {
+  color: var(--navy);
+  font-size: 26px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background-color: var(--orange);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+.section-text {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 15px;
+}
+
+/* 课程卡片 */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.course-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 26px 22px;
+  box-shadow: 0 4px 14px rgba(58, 47, 40, 0.1);
+  border-top: 3px solid var(--orange);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(58, 47, 40, 0.18);
+}
+
+.course-card h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.course-card p {
+  font-size: 14px;
+}
+
+/* 数据统计 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.stat-item {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 28px 16px;
+  box-shadow: 0 4px 14px rgba(58, 47, 40, 0.1);
+}
+
+.stat-num {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* 联系方式 */
+.contact-list {
+  max-width: 520px;
+  margin: 24px auto 0;
+  list-style: none;
+  background-color: #fff;
+  border-left: 4px solid var(--orange);
+  border-radius: 10px;
+  padding: 22px 26px;
+}
+
+.contact-list li {
+  font-size: 15px;
+  padding: 8px 0;
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 13px;
+  color: #7a6a5e;
+}
+
+/* 滚动淡入 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 移动端单列 */
+@media (max-width: 760px) {
+  .hero-name {
+    font-size: 36px;
+  }
+
+  .hero-slogan {
+    font-size: 15px;
+  }
+
+  .course-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 48px 20px;
+  }
+}
